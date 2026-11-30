@@ -1,0 +1,4 @@
+dspy==3.0.4
+rank_bm25
+optuna
+litellm

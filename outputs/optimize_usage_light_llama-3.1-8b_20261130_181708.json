@@ -1,0 +1,12 @@
+{
+ "task_lm": {
+  "calls": 10000,
+  "prompt_tokens": 45520471,
+  "completion_tokens": 639995
+ },
+ "prompt_lm": {
+  "calls": 195,
+  "prompt_tokens": 237617,
+  "completion_tokens": 27250
+ }
+}

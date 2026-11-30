@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.vllm_key
+data/
+outputs/*
+!outputs/optimized_react_light_llama-3.1-8b_20261130_181708.json
+!outputs/optimize_usage_light_llama-3.1-8b_20261130_181708.json
