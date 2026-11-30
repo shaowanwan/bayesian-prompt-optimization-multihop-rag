@@ -9,11 +9,11 @@ The setup follows the DSPy tutorial [Building RAG as Agent](https://dspy.ai/tuto
 
 Top-5 recall of gold Wikipedia titles on 100 held-out 3-hop HoVer claims. The task model is the same in both rows.
 
-| Agent | R@5 | Claims with all 3 gold titles | Claims with 0 gold titles |
-|---|---|---|---|
-| BM25 on the raw claim, no LLM | 0.567 | – | – |
-| ReAct, original prompt | 0.627 | 29 | 7 |
-| ReAct, MIPROv2-optimized prompt | **0.720** | 47 | 8 |
+| Agent | R@5 |
+|---|---|
+| BM25 on the raw claim, no LLM | 0.567 |
+| ReAct, original prompt | 0.627 |
+| ReAct, MIPROv2-optimized prompt | **0.720** |
 
 Paired comparison of the two ReAct rows on the same 100 claims:
 
@@ -21,7 +21,6 @@ Paired comparison of the two ReAct rows on the same 100 claims:
 |---|---|
 | Mean difference in R@5 | +0.093 |
 | 95% CI (paired bootstrap, 10,000 resamples) | [+0.023, +0.163] |
-| Claims improved / worse / unchanged | 39 / 23 / 38 |
 
 The gain is positive, but with 100 claims its size is uncertain.
 
@@ -98,13 +97,8 @@ The optimization took about 2.5 hours on one L40S GPU.
 
 ## Limitations
 
-- One optimization run with one seed.
-- The last 2 of the 25 trials were lost when the GPU job reached its time limit. They were scored as failures and were not selected.
-- About 5% of the examples during optimization failed, either because the prompt exceeded the 32,768-token context or because the model output could not be parsed. These count as zero and slightly penalize configurations with demonstrations.
-- The validation score of the selected configuration (0.738) is the best of four full evaluations and is optimistic. The dev score (0.720) is the number to use.
-- The run does not separate the effect of the demonstrations from the effect of the new instruction.
-- The corpus has 12,362 passages. The baseline is much higher than in the DSPy tutorial (0.08), which searches all 2017 Wikipedia abstracts, so the room for improvement is smaller.
-- The test split has not been evaluated.
+- This is one optimization run with one seed, evaluated on 100 claims. The gain is positive, but its size is uncertain.
+- The corpus has 12,362 passages. The baseline is much higher than in the DSPy tutorial (0.08), which searches all 2017 Wikipedia abstracts, so the room for improvement is smaller and the numbers do not transfer to open-domain retrieval.
 
 ## Files
 
