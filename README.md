@@ -7,7 +7,7 @@ The setup follows the DSPy tutorial [Building RAG as Agent](https://dspy.ai/tuto
 
 ## Result
 
-Top-5 recall of gold Wikipedia titles on 100 held-out 3-hop HoVer claims. The task model is the same in both rows.
+Top-5 recall of gold Wikipedia titles on 100 held-out 3-hop HoVer claims. The task model is the same in both ReAct rows.
 
 | Agent | R@5 |
 |---|---|
@@ -97,7 +97,7 @@ The optimization took about 2.5 hours on one L40S GPU.
 
 ## Limitations
 
-- This is one optimization run with one seed, evaluated on 100 claims. The gain is positive, but its size is uncertain.
+- This is one optimization run with one seed, evaluated on 100 claims.
 - The corpus has 12,362 passages. The baseline is much higher than in the DSPy tutorial (0.08), which searches all 2017 Wikipedia abstracts, so the room for improvement is smaller and the numbers do not transfer to open-domain retrieval.
 
 ## Files
