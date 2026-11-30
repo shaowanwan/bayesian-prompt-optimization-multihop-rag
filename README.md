@@ -83,6 +83,18 @@ The selected configuration is in `outputs/optimized_react_light_llama-3.1-8b_202
 | Metric | Top-5 recall of gold titles; during bootstrapping only trajectories with recall 1.0 are kept |
 | Software | DSPy 3.0.4, Optuna TPE sampler with `multivariate=True` |
 
+## Cost
+
+| Stage | Model | Calls | Input tokens |
+|---|---|---|---|
+| Baseline evaluation, 100 claims | Llama-3.1-8B | 1,472 | 6.5M |
+| Optimization | Llama-3.1-8B | more than 10,000 | more than 45.5M |
+| Optimization | qwen-plus | 195 | 0.24M |
+| Optimized evaluation, 100 claims | Llama-3.1-8B | 1,393 | 13.9M |
+
+The optimization counter for Llama is capped at 10,000 calls, so the true numbers are higher.
+The optimization took about 2.5 hours on one L40S GPU.
+
 ## Limitations
 
 - This is one optimization run with one seed, evaluated on 100 claims.
