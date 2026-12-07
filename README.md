@@ -54,6 +54,8 @@ The agent has two LLM modules. Each has two variables, so one configuration is f
 
 Everything else is fixed: the model, the two tools, the ReAct loop (at most 20 steps), and the metric.
 
+The next configuration is chosen by TPE. TPE models p(x | y), not p(y | x): it does not predict the score y of a configuration x. Instead it splits the past trials into a good group and a bad group by score, and estimates how often each configuration appears in each group, l(x) for the good group and g(x) for the bad group. It then samples candidates from l(x) and runs the one with the highest ratio l(x) / g(x).
+
 Scores of the full evaluations during the search (80 validation claims from the training split):
 
 | Trial | Configuration | R@5 |
