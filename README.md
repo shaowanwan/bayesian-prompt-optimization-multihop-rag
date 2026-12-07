@@ -67,6 +67,17 @@ Minibatch scores (35 claims) ranged from 0.53 to 0.77. Some configurations score
 
 The selected configuration is in `outputs/optimized_react_light_llama-3.1-8b_20261130_181708.json`.
 
+## Relation to reinforcement learning
+
+The project has two levels.
+
+- Inner level: the ReAct agent searches step by step, reads the results, and decides the next step. This has a state and a sequence of actions, so it has the form of a reinforcement learning episode. But the agent does not learn here. It only follows the prompt.
+- Outer level: MIPROv2 chooses the prompt. This level learns, but in a bandit style. It treats one whole inner episode as a single black-box score.
+
+So the learning happens at the outer level, and the outer level has no state.
+
+The outer level also differs from a plain bandit. A plain bandit algorithm such as UCB treats the 324 combinations as 324 unrelated options, and each one has to be tried separately. TPE uses the structure of the space. If (demo set B, instruction X) scores high, it infers that (demo set B, instruction Z) may also be good, because the two share B. This is why 25 trials can find a reasonable configuration among 324 combinations.
+
 ## Setup
 
 | Item | Value |
