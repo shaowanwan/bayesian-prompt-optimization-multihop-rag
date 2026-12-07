@@ -111,6 +111,9 @@ The optimization took about 2.5 hours on one L40S GPU.
 ## Limitations
 
 - This is one optimization run with one seed, evaluated on 100 claims.
+- The optimizer's selection is noisy. It ranks configurations on minibatches of 35 claims and on at most 80 validation claims. In a post-hoc ablation on the same 100 dev claims, the selected demonstrations with the original instructions score 0.763, and the full selected configuration scores 0.720 (difference −0.043, 95% CI [−0.077, −0.013]). The selected instructions alone score 0.617, against 0.627 for the original prompt. So the gain comes from the demonstrations, and the optimizer kept a proposed instruction that lowers the score. The ablation was run on dev after the main result, so 0.763 is not a clean estimate.
+- There is no comparison with a simpler optimizer. The ablation suggests that bootstrapped demonstrations without any Bayesian search could give a similar gain, but this was not tested. The result therefore does not show that the Bayesian search itself helps.
+- The search is limited to the candidates it is given: 2 proposed instructions and 6 demo sets per module. It cannot change the tools, the step limit, or the program structure.
 - The corpus has 12,362 passages. The baseline is much higher than in the DSPy tutorial (0.08), which searches all 2017 Wikipedia abstracts, so the room for improvement is smaller and the numbers do not transfer to open-domain retrieval.
 
 ## Files
